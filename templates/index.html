@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop | Gaming & Technik</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h2>🛒 TechShop</h2>
+
+        <div>
+            <a href="/">Startseite</a>
+            <a href="#products">Produkte</a>
+            <a href="#about">Über uns</a>
+            <span>🛒 Warenkorb: <b id="cart-count">0</b></span>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Willkommen bei TechShop</h1>
+    <p>Entdecke die beste Gaming- und Computertechnik!</p>
+    <a href="#products" class="button">Jetzt einkaufen</a>
+</section>
+
+<section id="products" class="products">
+
+    <h2>Unsere Produkte</h2>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+            <div class="product-image">{{ product.emoji }}</div>
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <h2>{{ "%.2f"|format(product.price) }} €</h2>
+
+            <button onclick="addToCart({{ product.id }})">
+                In den Warenkorb
+            </button>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section id="about" class="about">
+    <h2>Über TechShop</h2>
+    <p>
+        TechShop ist ein Demonstrations-Webshop,
+        entwickelt mit Python, Flask, Gunicorn und NGINX.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 TechShop | Schulprojekt E3FSx</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(id) {
+    cart.push(id);
+
+    document.getElementById("cart-count").textContent = cart.length;
+
+    alert("Produkt wurde zum Warenkorb hinzugefügt!");
+}
+</script>
+
+</body>
+</html>
+
